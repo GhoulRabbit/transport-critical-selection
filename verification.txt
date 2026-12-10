@@ -1,0 +1,3 @@
+Two-block routing: 18000 assignments, all 168 minimizers checked.
+Displacement gap: 360 competitors checked with exact plan distances; 36 nontrivial equalities in the gluing bound.
+One-dimensional isometry: 256 quadruples of atomic marginals.

@@ -1,0 +1,190 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Opt}{\operatorname{Opt}}
+\newcommand{\WKL}{\mathsf{WKL}}
+\newcommand{\LLPO}{\mathsf{LLPO}}
+\newcommand{\sW}{\leq_{\mathrm{sW}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathrm d}
+\hypersetup{pdftitle={Computing optimal transport at the critical dimension},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Computing optimal transport at the critical dimension\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+10 December 2026 \quad Version 1.0
+\end{center}
+\noindent\textbf{Abstract.}
+Selecting an exact quadratic optimal transport plan on the unit interval is computable. On every cube of dimension \(d\geq2\) it has the strong Weihrauch degree of weak K\"onig's lemma. The full lower bound holds with a fixed flat source and atomless targets satisfying uniform two-sided Ahlfors bounds of dimension \(d-1\). On an explicit family of these targets the same classification holds for optimal Monge maps in \(L^2\). One computable target admits an optimal plan relative to an oracle exactly when the oracle has PA degree. The construction encodes independent sign decisions in the ordering of two projected line segments at each scale. We also give a quantitative approximation of each prescribed optimal plan by uniquely optimal plans while holding the source fixed. It identifies the full cluster set of every selector under smooth positive target perturbations.
+
+\section{Fixed cost and a fixed source}
+Consider sending the uniform measure on a horizontal segment to two short vertical segments, one near the top and one near the bottom of the unit square. The vertical part of the quadratic transportation cost is fixed. If the horizontal projections of the targets are distinct points, all the mass from the left half of the source must go to the leftmost point. Moving the upper segment an arbitrarily small distance across the lower one reverses this assignment. We place countably many such decisions in one pair of measures, thicken each projected point into a short interval when the projections differ, and retain quantitative control of the mass in every ball.
+
+Write \(Q_d=[0,1]^d\) with its Euclidean metric. For probability measures \(\mu,\nu\) on \(Q_d\), a plan is a probability measure on \(Q_d^2\) with marginals \(\mu,\nu\). Its cost is \(C(\pi)=\int |x-y|^2\,\dd\pi(x,y)\). The minimum is \(W_2(\mu,\nu)^2\). A plan of the form \((\mathrm{id},T)_\#\mu\) is induced by the Monge map \(T\). Here \(\#\) denotes pushforward. We give every space of probabilities its \(W_2\) metric and use the Euclidean product norm on the space of plans. A measure is \(s\)-Ahlfors regular with constants \(a,A>0\) if
+\[
+       aR^s\leq\mu(B(z,R))\leq AR^s
+       \qquad(z\in\operatorname{supp}\mu,\ 0<R\leq1).
+\]
+
+Bogachev and Popova prove continuity at unique optima, exhibit failures of continuous selection with variable costs and ask about fixed-source Monge selections \cite[Section 5]{bp}. Popova proves continuous selection of approximate Monge solutions under her hypotheses \cite{pop}. For the quadratic cost, Galicki gives an effective Brenier potential under absolute continuity and support assumptions \cite{gal}. Ford proves quantitative stability when one marginal has upper Ahlfors exponent strictly above \(d-1\), and gives sharp examples \cite{ford}. We classify the uniform computational difficulty of exact selection at the endpoint, keeping the cost, source and regularity constants fixed.
+
+Let \(\Opt_d\) send a pair of probability measures on \(Q_d\) to its set of optimal plans. In a computational use of this multivalued operation any one member is a valid answer. A name for a measure provides rational atomic probability measures within \(2^{-k}\) in \(W_2\) on request \(k\). A computable measure has an algorithm producing such a name. These representations agree on a compact cube with the usual computable weak probability representations \cite{hr}. For Lebesgue measure on a fixed flat cube we name \(L^2\) maps by fast approximations with rational step functions.
+
+\begin{theorem}\label{th:main}
+In dimension one the unique optimal plan is a computable isometry from pairs of marginals with the \(\ell^2\) product of their \(W_2\) metrics into the space of plans. In every dimension \(d\geq2\), \(\Opt_d\) is strongly Weihrauch equivalent to \(\WKL\). Its restriction to a fixed uniform source on a flat \((d-1)\)-cube and two-sided \((d-1)\)-Ahlfors regular atomless targets with constants depending only on \(d\) already has this degree. On the family constructed below, exact Monge map selection in \(L^2\) has the same degree.
+\end{theorem}
+
+A strong Weihrauch reduction \(F\sW G\) consists of two algorithms. The first turns any input name for \(F\) into an input name for \(G\). The second turns any name of any resulting answer to \(G\) into an answer to \(F\), using just that answer name. Here \(\WKL\) can be presented as finding an element of a nonempty closed subset of binary sequence space given an enumeration of its open complement. The equivalent operation \(\widehat{\LLPO}\) takes countably many binary sequences \(p_n\), each with at most one \(1\). For each \(n\) it returns a parity on which \(p_n\) vanishes. The strong equivalence is due to Brattka and Gherardi \cite{bg}. The lower bound in Theorem~\ref{th:main} gives a separate forbidden parity test in each of countably many transport blocks.
+
+\section{The upper bound and the interval}
+The probability space over a fixed cube is computably compact. To construct a finite rational \(W_2\) net, round support points to a fine finite grid, and round the resulting probability vector to finitely many rational weights with total variation error at most \(\delta\). The second rounding moves at most \(\delta\) mass over at most the diameter, with squared cost bounded by the diameter squared times \(\delta\). Between rational atomic measures the squared distance is a rational linear program. The triangle inequality then computes \(W_2\) between measures given by names.
+
+On \(\PP(Q_d^2)\) the marginal maps are computable and \(1\)-Lipschitz. Integration of the computable Lipschitz function \(|x-y|^2\) is computable. Thus the conditions
+\[
+  (\mathrm{pr}_1)_\#\pi=\mu,\qquad
+  (\mathrm{pr}_2)_\#\pi=\nu,\qquad C(\pi)=W_2(\mu,\nu)^2
+\]
+describe a nonempty closed set whose complement can be enumerated uniformly as a union of open balls. Compact choice on a fixed computably compact metric space reduces strongly to \(\WKL\). For example, code points by sequences of indices in successively finer finite nets, with closed constraints on distances between successive approximants. Choose nets of mesh \(2^{-j-3}\) and allow successive distances up to \(2^{-j-1}\). All points have such names and every allowed sequence has a computable limit. Remove codes for inconsistent sequences and for limits in the enumerated open complement. The result is a nonempty effectively closed subset of a product of finite alphabets, encoded with fixed binary blocks. A chosen binary path alone gives the desired measure. This proves the general upper bound.
+
+On the promised domain of pairs with a unique optimizer, this argument is computable without any choice oracle. For each \(k\), search for a rational ball of radius \(2^{-k}\) which, together with the enumerated complement, covers the compact ambient space. Such covers are semidecidable and a suitable ball exists. Its center approximates the optimizer to the requested accuracy. In particular the uniqueness regime above the critical dimension has a computable plan selector, without a supplied stability constant.
+
+In one dimension let \(U\) be uniform on \([0,1]\) and let \(q_\mu,q_\nu\) be the increasing quantile functions. The unique optimum is the law of \((q_\mu(U),q_\nu(U))\). Indeed, a crossing at distinct coordinates violates quadratic cyclical monotonicity since uncrossing decreases the two-point cost by \(2|x_1-x_2||y_1-y_2|\). A noncrossing plan has joint distribution function \(\min(F_\mu(x),F_\nu(y))\), which gives uniqueness including at atoms. The displayed quantile plan is optimal by existence and this characterization. For two pairs, coupling both quantile plans by the same \(U\) attains the sum of the two optimal squared marginal costs. Every coupling of the plans pays at least that sum by projection. This proves the isometry in Theorem~\ref{th:main}. Rational atomic quantile plans are obtained by merging their cumulative weight lists, so the isometry gives an explicit algorithm on the whole interval.
+
+\section{Two segments per scale}
+In the square fix \(\mu\) to be uniform measure on \(\{(x,0):0\leq x\leq1\}\). Let \(s=(s_n)_{n\geq0}\) be a sequence in \([-1,1]\). For block \(n\) put
+\[
+   w=2^{-n-1},\quad I_n=[w,2w],\quad c=3w/2,\quad
+   \gamma=w/8,\quad a_-=0,\quad a_+=3/4.
+\]
+Give each sign \(\sigma\in\{-1,1\}\) a segment of mass \(w/2\) parametrized by uniform \(0\leq v\leq1\) through
+\begin{equation}
+  Y_{n,\sigma}(v)=
+  \left(c+\sigma\gamma s_n+(v-\tfrac12)\gamma |s_n|/4,\
+        a_\sigma+wv/4\right).
+  \label{eq:segment}
+\end{equation}
+The sum is a probability measure \(\nu_s\). It is computable from a product name for \(s\): truncate the dyadic mass tail, move it to one rational point, and approximate the finitely many affine segment parametrizations by rational meshes. The squared cost of moving the tail is at most twice its mass.
+
+\begin{lemma}\label{lem:route}
+In every optimal plan the left half of \(I_n\) is routed to the lower segment if \(s_n>0\) and to the upper segment if \(s_n<0\). If \(s_n=0\), either assignment of the two source halves to the two segments is possible. A name of any optimal plan computes, uniformly in \(n\), a bit \(b_n\) with
+\begin{equation}
+     b_n=1\quad(s_n>0), \qquad b_n=0\quad(s_n<0).
+     \label{eq:bit}
+\end{equation}
+Given \(s\) and any sequence of bits satisfying these implications, an optimal Monge map is computable in \(L^2(\mu)\).
+\end{lemma}
+\begin{proof}
+The vertical squared cost is the same for all plans. The horizontal coordinates of block \(n\) belong to \([1.35w,1.65w]\), and the order of the blocks agrees with the source intervals. For \(s_n\ne0\) the two projected intervals have centers separated by \(2\gamma|s_n|\) and each has length \(\gamma|s_n|/4\). The leftmost one therefore receives the left half of the block under increasing one-dimensional rearrangement. This projected optimum is attained by a map: take each source half linearly in increasing order to \(0\leq v\leq1\) on its assigned segment. When \(s_n=0\) both projections equal \(c\), so either assignment retains monotonicity. This realizes the one-dimensional minimum plus the fixed vertical cost. All planar optima must therefore have the unique optimal horizontal projection.
+
+From any such plan compute
+\[
+   H_n=\frac{2}{w}\,\pi\{w\leq x\leq c,\ y_2>1/2\}.
+\]
+Here \(x\) is the horizontal source coordinate and \(y_2\) the vertical target coordinate. A piecewise linear cutoff in \(y_2\) separates the lower and upper bands with no error. Approximate the source interval indicator by a continuous ramp of width \(\delta\) at each endpoint; the resulting error is at most \(4\delta\) before normalization because the source is uniform. These computable integrals thus give a name for \(H_n\). It equals zero for \(s_n>0\) and one for \(s_n<0\). Run the tests \(H_n<2/3\) and \(H_n>1/3\) until one succeeds, returning respectively 1 or 0. This also halts at ties \(s_n=0\).
+
+For the last assertion use the indicated bit to choose the branch assignment. Each half maps affinely by \eqref{eq:segment}. Approximate on finitely many blocks by rational step functions; the squared error from the remaining blocks is at most twice their total mass when the approximate map is set to zero there. This produces an \(L^2\) name with a prescribed error.
+\end{proof}
+
+\begin{lemma}\label{lem:regular}
+Every \(\nu_s\) is atomless and \(1\)-Ahlfors regular. The constants \(1/32\) and \(24\) work throughout the family.
+\end{lemma}
+\begin{proof}
+Each segment has length between \(w/4\) and \(w/3\). Its linear density therefore lies between \(3/2\) and \(2\). A radius-\(R\) ball receives at most \(16R\) from all dyadic blocks of weights \(w\leq8R\), by summing a geometric series. Among larger blocks it intersects at most one. In fact the horizontal gap between a block of weight \(w\) and any smaller one is at least \((1.35-1.65/2)w>w/2\). The two segments of one block each contribute at most \(4R\).
+
+For the lower bound center the ball at a point of a segment of weight parameter \(w\geq R/16\). The intersection with that segment contributes at least \(\min(3R/2,w/2)\geq R/32\). The only additional support points are the two limits \((0,a_\sigma)\). A point of a smaller block is at distance at most \(2w\) from the corresponding limit. Choose a dyadic block \(R/16\leq w_j\leq R/8\). Its entire segment of the same sign is at distance at most \(2w+2w_j<R\) from the center, taking \(w=0\) at the limit. This gives mass at least \(R/32\). Atomlessness follows term by term.
+\end{proof}
+
+\begin{proof}[Lower bound and Monge assertion of Theorem~\ref{th:main}]
+Given a parallel \(\LLPO\) instance, take
+\[
+       s_n=\sum_{k\geq0}(-1)^k2^{-k-1}p_n(k).
+\]
+The series converges effectively. A positive value means that the unique \(1\) occurs at an even index, and a negative value means that it occurs at an odd index. Lemma~\ref{lem:route} returns a parity with no \(1\) in all cases. The output algorithm uses the plan alone, and Lemma~\ref{lem:regular} proves the promised common regularity.
+
+An \(L^2(\mu)\) map name computes its plan by the inequality
+\[
+   W_2\bigl((\mathrm{id},T)_\#\mu,(\mathrm{id},S)_\#\mu\bigr)
+   \leq \|T-S\|_{L^2(\mu)} .
+\]
+For rational step functions on the fixed flat source the graph measure is computable. This proves the same lower bound for optimal maps. For the converse on this family, \(s\) is recovered from \(\nu_s\) alone. Integrate the horizontal target coordinate over the upper segment of block \(n\), using fixed continuous cutoffs in the vertical band and in the interior of \(I_n\). Such a horizontal cutoff can equal one on \([1.35w,1.65w]\) and zero outside \(I_n\). The integral divided by \(w/2\) is \(c+\gamma s_n\). The set of bits satisfying \eqref{eq:bit} is nonempty and its complement is effectively open relative to \(s\). Compact choice on the closed set of pairs \((\nu_s,b)\) consisting of this specific target and its compatible bits returns both arguments required by Lemma~\ref{lem:route}. The ambient compact space \(\PP(Q_2)\times\{0,1\}^{\N}\) is fixed, giving a strong upper bound.
+
+For \(d>2\) tensor both measures with uniform measure on \(Q_{d-2}\). The planar minimum is a lower bound on total cost and is attained by leaving the extra coordinates fixed. Every optimal plan hence projects onto an optimal planar plan and keeps those coordinates equal. Take products of the planar maps with the identity for the map upper bound. A product of a planar radius-\(R/2\) ball and a \((d-2)\)-dimensional radius-\(R/2\) ball lies in a product-space ball of radius \(R\). Projection gives the upper bound using radius \(R\) in each factor. Lebesgue measure of the smaller ball intersected with \(Q_{d-2}\) is bounded below by a positive dimensional constant times \(R^{d-2}\), including at corners. These estimates prove the uniform \((d-1)\)-dimensional bounds.
+\end{proof}
+
+The lower bound also allows all input measures to be absolutely continuous with respect to one fixed computable atomless reference probability. Indeed, in the reduction each \(s_n\) is zero or a signed negative power of two. Enumerate every possible segment from these countably many choices in every block, put a positive computable dyadic weight on each normalized segment law, and include the source with weight \(1/2\). The mixture is computable by its effective tail. In higher dimension take the same product with Lebesgue measure. Each individual input retains the two-sided bounds of the theorem.
+
+\section{One computable pair}
+Let \((\varphi_n)\) be an effective enumeration of the partial computable functions on the natural numbers. A binary diagonally noncomputable function is a sequence \(b\in\{0,1\}^{\N}\) such that \(b_n\ne\varphi_n(n)\) whenever the latter is defined. The Turing degrees which compute such a function are exactly the PA degrees, equivalently the degrees computing a complete consistent extension of Peano arithmetic \cite{bhk}.
+
+\begin{theorem}\label{th:single}
+For every \(d\geq2\) there is a computable pair of measures with the geometric properties of Theorem~\ref{th:main} such that an oracle computes an optimal plan for the pair if and only if it has PA degree. Exactly the same oracles compute an optimal Monge map in \(L^2\).
+\end{theorem}
+\begin{proof}
+If \(\varphi_n(n)\) halts at stage \(k\) with output zero, set \(s_n=2^{-k-1}\). For output one use \(-2^{-k-1}\). In all other cases use zero. The resulting real sequence is computable: simulating finitely many stages and using zero for an unseen event gives a uniform bound on the error. From any optimal plan the test in Lemma~\ref{lem:route} computes a binary diagonally noncomputable function. Conversely every such function is a sequence of compatible choices, so it produces an optimal map for this computable \(s\), hence an optimal plan. No computable binary function is diagonally noncomputable, by taking its own index in the enumeration.
+\end{proof}
+
+In particular, the minimum cost is computable even on this single instance with no computable optimizer. If a computable sequence of rational approximate plans converges to an optimizer here, it has no computable Cauchy modulus. Otherwise the sequence and modulus would give a computable name for its limit.
+
+\section{All limits of a selector with the source fixed}
+An optimizer with singular marginals can be selected by a suitable perturbation tailored to the desired plan. Uniqueness on a proper subsegment of a displacement geodesic is classical \cite[Theorem 7.30]{vil}. For the quadratic cost an elementary estimate gives quantitative control even after a second perturbation of the target. Write \(D=\sqrt d\).
+
+\begin{theorem}\label{th:exposure}
+Fix \(\mu,\nu\in\PP(Q_d)\), \(\pi\in\Opt_d(\mu,\nu)\), and \(0<\epsilon<1\). Under \((x,y)\sim\pi\) put \(z=\epsilon x+(1-\epsilon)y\), \(\nu_\epsilon=\operatorname{law}(z)\) and \(\pi_\epsilon=\operatorname{law}(x,z)\). Every plan \(\eta\) from \(\mu\) to \(\nu_\epsilon\) satisfies
+\begin{equation}
+    C(\eta)-C(\pi_\epsilon)\geq\epsilon W_2(\eta,\pi_\epsilon)^2 .
+    \label{eq:gap}
+\end{equation}
+If \(W_2(\tilde\nu,\nu_\epsilon)\leq\delta\), every \(\tilde\pi\in\Opt_d(\mu,\tilde\nu)\) satisfies
+\begin{equation}
+   W_2(\tilde\pi,\pi)
+   \leq \epsilon W_2(\mu,\nu)+\delta+2\sqrt{D\delta/\epsilon}.
+   \label{eq:perturb}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Glue \((x',z)\sim\eta\) to \((x,y,z)\) along the common \(z\). Pointwise,
+\[
+ \epsilon |x'-z|^2+(1-\epsilon)|y-z|^2
+ =\epsilon(1-\epsilon)|x'-y|^2+\epsilon^2|x'-x|^2 .
+\]
+Subtract the identity with \(x'=x\) and integrate. The coupled \((x',y)\) has marginals \(\mu,\nu\), so its cost is at least \(C(\pi)\). The expected \(|x'-x|^2\) bounds from above the squared distance between the plans \((x',z)\) and \((x,z)\). Division by \(\epsilon\) gives \eqref{eq:gap}, hence uniqueness for \(\pi_\epsilon\).
+
+Glue \(\tilde\pi\) along its target to an optimal coupling from \(\tilde\nu\) to \(\nu_\epsilon\). The resulting plan \(\eta\) from \(\mu\) to \(\nu_\epsilon\) is within \(\delta\) of \(\tilde\pi\). Changing its target coordinate this way changes the cost by at most \(2D\delta\), using \(\big||x-y|^2-|x-z|^2\big|\leq2D|y-z|\) and Cauchy--Schwarz. Likewise the two optimal values differ by at most \(2D\delta\), by the triangle inequality for \(W_2\). Thus \(C(\eta)-C(\pi_\epsilon)\leq4D\delta\). Finally the original \((x,y,z)\) gives \(W_2(\pi,\pi_\epsilon)\leq\epsilon W_2(\mu,\nu)\). Combining these bounds proves \eqref{eq:perturb}.
+\end{proof}
+
+\begin{corollary}
+For any selector \(S\) of \(\Opt_d\), the set of limits of \(S(\mu,\nu_j)\) as \(\nu_j\to\nu\) is exactly \(\Opt_d(\mu,\nu)\). The same holds with \(\nu_j\) restricted to measures with smooth strictly positive densities on \(Q_d\). The local oscillation of \(S\) with source fixed equals the \(W_2\) diameter of the optimal set. In particular every selector is discontinuous at each pair having more than one optimum, already under variation of the target alone.
+\end{corollary}
+\begin{proof}
+Compactness, continuity of cost and continuity of the minimum put every cluster point in the optimal set. For the converse take \(\epsilon\downarrow0\) and choose a smooth positive target at distance at most \(\epsilon^3\) from \(\nu_\epsilon\). Such targets are dense: shrink the cube slightly into its interior, mollify there, and add a vanishing positive fraction of uniform measure. The density on the cube is smooth up to the boundary. By Brenier's theorem with the absolutely continuous target used as the source of the reversed problem, each smoothed problem has a unique plan \cite{bren}. Inequality \eqref{eq:perturb} makes those plans converge to the prescribed \(\pi\). For the oscillation take the infimum over radii of the diameters of the local images of \(S\). Compactness bounds this infimum above by the diameter of the cluster set, by taking subsequences of nearly extremal pairs. The converse follows by approximating any two points in that set.
+\end{proof}
+
+\section*{Acknowledgment}
+Zirun Nie encouraged a research problem in mathematical logic with an independent mathematical application. Astra, the GPT-6-family assistant in OpenAI Codex, selected the transport question, developed the regular segment construction, proved the degree and perturbation results, checked the relevant literature, wrote the manuscript and implemented the exact finite checks.
+
+\begin{thebibliography}{10}
+\bibitem{bp} V. I. Bogachev and S. N. Popova, \href{https://arxiv.org/abs/2111.13014}{Optimal transportation of measures with a parameter}, arXiv:2111.13014 (2021), Section 5.
+\bibitem{bg} V. Brattka and G. Gherardi, \href{https://doi.org/10.2178/jsl/1294170993}{Weihrauch degrees, omniscience principles and weak computability}, \emph{J. Symbolic Logic} 76 (2011), 143--176.
+\bibitem{bhk} V. Brattka, M. Hendtlass and A. P. Kreuzer, \href{https://doi.org/10.1007/s00224-017-9798-1}{On the uniform computational content of computability theory}, \emph{Theory Comput. Syst.} 61 (2017), 1376--1426.
+\bibitem{bren} Y. Brenier, \href{https://doi.org/10.1002/cpa.3160440402}{Polar factorization and monotone rearrangement of vector-valued functions}, \emph{Comm. Pure Appl. Math.} 44 (1991), 375--417.
+\bibitem{ford} W. Ford, \href{https://arxiv.org/abs/2609.35574}{Quantitative stability, coercivity and uniqueness of optimal transport plans}, arXiv:2609.35574 (2026).
+\bibitem{gal} A. Galicki, \href{https://doi.org/10.1145/2933575.2933596}{Effective Brenier theorem: applications to computable analysis and algorithmic randomness}, \emph{Proc. LICS} (2016), 720--729.
+\bibitem{hr} M. Hoyrup and C. Rojas, \href{https://arxiv.org/abs/0709.0907}{Computability of probability measures and Martin-L\"of randomness over metric spaces}, \emph{Inform. and Comput.} 207 (2009), 830--847.
+\bibitem{pop} S. Popova, \href{https://arxiv.org/abs/2302.12754}{Approximate Monge solutions continuously depending on the parameter}, arXiv:2302.12754 (2023).
+\bibitem{vil} C. Villani, \href{https://doi.org/10.1007/978-3-540-71050-9}{Optimal Transport: Old and New}, Springer (2009), Chapter 7.
+\end{thebibliography}
+\end{document}
