@@ -1,14 +1,10 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -22,11 +18,18 @@
 \newcommand{\N}{\mathbb N}
 \newcommand{\dd}{\mathrm d}
 \hypersetup{pdftitle={Computing optimal transport at the critical dimension},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Computing optimal transport at the critical dimension\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-10 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 10 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 Selecting an exact quadratic optimal transport plan on the unit interval is computable. On every cube of dimension \(d\geq2\) it has the strong Weihrauch degree of weak K\"onig's lemma. The full lower bound holds with a fixed flat source and atomless targets satisfying uniform two-sided Ahlfors bounds of dimension \(d-1\). On an explicit family of these targets the same classification holds for optimal Monge maps in \(L^2\). One computable target admits an optimal plan relative to an oracle exactly when the oracle has PA degree. The construction encodes independent sign decisions in the ordering of two projected line segments at each scale. We also give a quantitative approximation of each prescribed optimal plan by uniquely optimal plans while holding the source fixed. It identifies the full cluster set of every selector under smooth positive target perturbations.
