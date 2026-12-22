@@ -34,7 +34,7 @@
 \noindent\textbf{Abstract.}
 Selecting an exact quadratic optimal transport plan on the unit interval is computable. On every cube of dimension \(d\geq2\) it has the strong Weihrauch degree of weak K\"onig's lemma. The full lower bound holds with a fixed flat source and atomless targets satisfying uniform two-sided Ahlfors bounds of dimension \(d-1\). On an explicit family of these targets the same classification holds for optimal Monge maps in \(L^2\). One computable target admits an optimal plan relative to an oracle exactly when the oracle has PA degree. The construction encodes independent sign decisions in the ordering of two projected line segments at each scale. We also give a quantitative approximation of each prescribed optimal plan by uniquely optimal plans while holding the source fixed. It identifies the full cluster set of every selector under smooth positive target perturbations.
 
-\section{Fixed cost and a fixed source}
+\section{Computability of optimal plans for a fixed source}
 Consider sending the uniform measure on a horizontal segment to two short vertical segments, one near the top and one near the bottom of the unit square. The vertical part of the quadratic transportation cost is fixed. If the horizontal projections of the targets are distinct points, all the mass from the left half of the source must go to the leftmost point. Moving the upper segment an arbitrarily small distance across the lower one reverses this assignment. We place countably many such decisions in one pair of measures, thicken each projected point into a short interval when the projections differ, and retain quantitative control of the mass in every ball.
 
 Write \(Q_d=[0,1]^d\) with its Euclidean metric. For probability measures \(\mu,\nu\) on \(Q_d\), a plan is a probability measure on \(Q_d^2\) with marginals \(\mu,\nu\). Its cost is \(C(\pi)=\int |x-y|^2\,\dd\pi(x,y)\). The minimum is \(W_2(\mu,\nu)^2\). A plan of the form \((\mathrm{id},T)_\#\mu\) is induced by the Monge map \(T\). Here \(\#\) denotes pushforward. We give every space of probabilities its \(W_2\) metric and use the Euclidean product norm on the space of plans. A measure is \(s\)-Ahlfors regular with constants \(a,A>0\) if
@@ -130,7 +130,7 @@ For \(d>2\) tensor both measures with uniform measure on \(Q_{d-2}\). The planar
 
 The lower bound also allows all input measures to be absolutely continuous with respect to one fixed computable atomless reference probability. Indeed, in the reduction each \(s_n\) is zero or a signed negative power of two. Enumerate every possible segment from these countably many choices in every block, put a positive computable dyadic weight on each normalized segment law, and include the source with weight \(1/2\). The mixture is computable by its effective tail. In higher dimension take the same product with Lebesgue measure. Each individual input retains the two-sided bounds of the theorem.
 
-\section{One computable pair}
+\section{A computable pair of marginals and diagonal noncomputability}
 Let \((\varphi_n)\) be an effective enumeration of the partial computable functions on the natural numbers. A binary diagonally noncomputable function is a sequence \(b\in\{0,1\}^{\N}\) such that \(b_n\ne\varphi_n(n)\) whenever the latter is defined. The Turing degrees which compute such a function are exactly the PA degrees, equivalently the degrees computing a complete consistent extension of Peano arithmetic \cite{bhk}.
 
 \begin{theorem}\label{th:single}
@@ -177,7 +177,7 @@ Compactness, continuity of cost and continuity of the minimum put every cluster 
 \end{proof}
 
 \section*{Acknowledgment}
-Zirun Nie encouraged a research problem in mathematical logic with an independent mathematical application. Astra, the GPT-6-family assistant in OpenAI Codex, selected the transport question, developed the regular segment construction, proved the degree and perturbation results, checked the relevant literature, wrote the manuscript and implemented the exact finite checks.
+I encouraged a research problem in mathematical logic with an independent mathematical application. Astra, an AI assistant from OpenAI, selected the transport question, developed the regular segment construction, proved the degree and perturbation results, checked the relevant literature, wrote the manuscript and implemented the exact finite checks. The model belonged to the GPT-6 family.
 
 \begin{thebibliography}{10}
 \bibitem{bp} V. I. Bogachev and S. N. Popova, \href{https://arxiv.org/abs/2111.13014}{Optimal transportation of measures with a parameter}, arXiv:2111.13014 (2021), Section 5.

@@ -26,7 +26,7 @@ Bogachev and Popova raised the fixed-source continuity question for Monge select
 
 The standard-library program exhausts 18,000 finite assignments, including all 168 minimizing routings, and tests a sign parameter of size 2^−120. It verifies the displacement inequality for 360 competitors with exact plan distances, and the interval isometry for 256 quadruples of marginals. The infinite constructions and computability statements are proved in the paper. Independent peer review and Lean formalization are pending. [Verification code](verify.py) · [Recorded output](verification.txt).
 
-PDF SHA-256 `94640e975052dd3d7cacd65654358740a10720bc0b7014dc62441d047a691b86`.
+PDF SHA-256 `dc12377517a0a7e7fc8203dcd701caf130399c61be5db31de08876cd0994c60a`.
 
 ## Citation
 
